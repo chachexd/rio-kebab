@@ -130,46 +130,31 @@ img,svg{display:block}
 .hero-meta div{display:grid;gap:2px}
 .hero-meta b{color:var(--ink);font-family:var(--display);font-size:1rem;letter-spacing:0;text-transform:none;font-weight:600}
 
-/* döner stage */
-.stage{position:relative;--s:1;height:calc(570px * var(--s))}
-.stage-in{position:absolute;left:50%;top:0;width:340px;height:560px;transform:translateX(-50%) scale(var(--s));transform-origin:top center}
-.rod{position:absolute;left:50%;top:6px;width:7px;height:540px;margin-left:-3.5px;border-radius:4px;
-  background:linear-gradient(90deg,#4a4a4a,#e9e9e9 40%,#8b8b8b 60%,#2c2c2c)}
-.rod::before{content:"";position:absolute;left:-12px;top:-4px;width:31px;height:12px;border-radius:6px;background:linear-gradient(#cfcfcf,#5d5d5d)}
-.cone-wrap{position:absolute;left:50%;top:58px;width:220px;height:370px;margin-left:-110px;perspective:2200px}
-.cone{position:absolute;inset:0;transform-style:preserve-3d;animation:spin 16s linear infinite}
-@keyframes spin{to{transform:rotateY(-360deg)}}
-.facet{position:absolute;left:50%;top:50%;width:31px;height:374px;margin:-187px 0 0 -15.5px;backface-visibility:hidden;
-  clip-path:polygon(0 0,100% 0,76% 100%,24% 100%);background-color:#8a4318}
-.cone-shade,.cone-heat{position:absolute;left:50%;top:58px;width:222px;height:370px;margin-left:-111px;pointer-events:none;
-  clip-path:polygon(0 0,100% 0,77% 100%,23% 100%)}
-.cone-shade{mix-blend-mode:multiply;background:linear-gradient(90deg,#1d0f07 0%,#9a7b63 22%,#fff 48%,#fff 62%,#c58a63 85%,#5b3019 100%)}
-.cone-heat{mix-blend-mode:screen;background:linear-gradient(90deg,transparent 52%,rgba(255,120,30,.25) 75%,rgba(255,140,40,.6) 100%),linear-gradient(180deg,rgba(255,200,120,.15),transparent 30%);animation:heat 2.6s infinite alternate}
-@keyframes heat{0%{opacity:.75}50%{opacity:1}100%{opacity:.82}}
-.cone-cap{position:absolute;left:50%;top:44px;width:236px;height:30px;margin-left:-118px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#c7c7c7,#5d5d5d 70%);box-shadow:0 4px 10px rgba(0,0,0,.5)}
-.tray{position:absolute;left:50%;bottom:62px;width:200px;height:34px;margin-left:-100px;border-radius:0 0 50% 50%/0 0 100% 100%;background:linear-gradient(180deg,#9b9b9b,#2e2e2e);box-shadow:inset 0 6px 8px rgba(255,255,255,.25),0 20px 40px rgba(0,0,0,.6)}
-.tray::before{content:"";position:absolute;inset:-6px 0 auto;height:12px;border-radius:50%;background:radial-gradient(ellipse,#3b1c0a,#1a0c04 70%)}
-.grill{position:absolute;right:-6px;top:76px;width:62px;height:330px;border-radius:12px;background:linear-gradient(90deg,#1a1410,#2b221b);border:1px solid #3a2f26;display:flex;flex-direction:column;justify-content:space-evenly;padding:12px 10px;box-shadow:-30px 0 70px rgba(255,91,31,.35)}
-.grill i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,#ff8a2a,#ffd27a 50%,#ff6a1f);box-shadow:0 0 12px #ff5b1f,0 0 30px rgba(255,91,31,.6);animation:coil 1.7s infinite alternate}
-.grill i:nth-child(2n){animation-duration:2.3s}
-.grill i:nth-child(3n){animation-duration:1.3s}
-@keyframes coil{0%{opacity:.7;filter:brightness(.85)}100%{opacity:1;filter:brightness(1.2)}}
-.badge-ring{position:absolute;left:-46px;bottom:20px;width:150px;height:150px;animation:spin2 22s linear infinite}
-.badge-ring text{font-family:var(--mono);font-size:10.6px;letter-spacing:.24em;fill:var(--muted);text-transform:uppercase}
-.badge-core{position:absolute;left:-46px;bottom:20px;width:150px;height:150px;display:grid;place-items:center;pointer-events:none}
-.badge-core b{font-size:2.6rem;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--ink)}
-.badge-core b small{font-size:.45em;color:var(--ember)}
+/* 17 seal */
+.stage{position:relative;display:grid;place-items:center;min-height:560px}
+.seal{position:relative;width:min(460px,100%);aspect-ratio:1;display:grid;place-items:center}
+.seal::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,91,31,.22),rgba(212,42,28,.08) 60%,transparent);animation:flicker 3.2s infinite alternate}
+.seal::after{content:"";position:absolute;inset:19%;border-radius:50%;border:1px solid rgba(255,178,62,.35)}
+.seal-ring{position:absolute;inset:0;width:100%;height:100%;animation:spin2 32s linear infinite}
+.seal-ring text{font-family:var(--mono);font-size:15px;letter-spacing:.3em;fill:var(--muted);text-transform:uppercase}
+.seal-ring .dash{fill:none;stroke:rgba(244,234,217,.18);stroke-width:1;stroke-dasharray:2 7}
+.seal-core{position:relative;display:grid;justify-items:center;line-height:1;text-align:center}
+.seal-core b{font-weight:800;font-size:clamp(6rem,13vw,10.5rem);letter-spacing:-.07em;line-height:.85;
+  background:linear-gradient(170deg,var(--ink) 30%,var(--saffron) 75%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.seal-core b small{font-size:.42em;vertical-align:.95em;margin-left:.04em;color:var(--ember);-webkit-text-fill-color:var(--ember)}
+.seal-core span{margin-top:14px;color:var(--muted)}
 @keyframes spin2{to{transform:rotate(360deg)}}
 .scroll-hint{position:absolute;left:50%;bottom:22px;z-index:3;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;color:var(--dim)}
 .scroll-hint i{width:1px;height:42px;background:linear-gradient(var(--ember),transparent);animation:drip 2s infinite var(--ease)}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media (max-width:980px){
   .hero-grid{grid-template-columns:1fr;gap:0}
-  .stage{order:-1;--s:.6;margin:0 0 10px}
+  .stage{order:-1;min-height:0;margin:0 0 26px}
+  .seal{width:min(300px,78vw)}
   .hero{padding-top:90px}
   .scroll-hint{display:none}
 }
-@media (max-width:480px){.stage{--s:.52}.hero-meta{gap:18px;flex-wrap:wrap}}
+@media (max-width:480px){.seal{width:min(260px,72vw)}.seal-core span{font-size:.6rem;letter-spacing:.04em}.hero-meta{gap:18px;flex-wrap:wrap}}
 
 /* ---------- marquee ---------- */
 .marquee{position:relative;z-index:3;padding:34px 0;overflow:hidden;border-block:1px solid var(--line)}
@@ -433,7 +418,6 @@ footer{border-top:1px solid var(--line);padding:70px 0 110px;overflow:hidden}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .cone{animation:none}
   .hero h1 em{filter:none}
 }
 </style>
@@ -517,19 +501,13 @@ footer{border-top:1px solid var(--line);padding:70px 0 110px;overflow:hidden}
     </div>
 
     <div class="stage" aria-hidden="true">
-      <div class="stage-in">
-        <div class="grill"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="rod"></div>
-        <div class="cone-cap"></div>
-        <div class="cone-wrap"><div class="cone" id="cone"></div></div>
-        <div class="cone-shade"></div>
-        <div class="cone-heat"></div>
-        <div class="tray"></div>
-        <svg class="badge-ring" viewBox="0 0 150 150">
-          <defs><path id="circ" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
-          <text><textPath href="#circ" textLength="362" lengthAdjust="spacing">Más de 17 años girando · Halal · Palma del Río · </textPath></text>
+      <div class="seal">
+        <svg class="seal-ring" viewBox="0 0 300 300">
+          <defs><path id="circ" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs>
+          <circle class="dash" cx="150" cy="150" r="146"/>
+          <text><textPath href="#circ" textLength="800" lengthAdjust="spacing">Más de 17 años girando · Halal · Palma del Río · </textPath></text>
         </svg>
-        <div class="badge-core"><b>17<small>+</small></b></div>
+        <div class="seal-core"><b>17<small>+</small></b><span class="mono">años en Palma del Río</span></div>
       </div>
     </div>
   </div>
@@ -838,26 +816,6 @@ else {
   })(t0);
 }
 
-/* ================= DÖNER CONE ================= */
-const cone = $('#cone');
-const N = 24;
-let seed = 7; const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); };
-// layered meat bands, shared by every facet so the layers line up all the way round
-const tones = ['#7a3812','#9c4d1c','#b9652a','#6a2f0f','#c9783a','#8a4318','#a85a24','#5e290c'];
-let y = 0, stops = [];
-while (y < 374){ const h = rnd(3, 11), c = tones[Math.floor(rnd(0, tones.length))]; stops.push(`${c} ${y.toFixed(1)}px ${(y + h).toFixed(1)}px`); y += h; }
-const bands = `linear-gradient(180deg,${stops.join(',')})`;
-for (let i = 0; i < N; i++){
-  const f = document.createElement('div');
-  f.className = 'facet';
-  f.style.transform = `rotateY(${i * 360 / N}deg) translateZ(84px) rotateX(-7.9deg)`;
-  const spots = [];
-  for (let k = 0; k < 9; k++) spots.push(`radial-gradient(ellipse ${rnd(6,16).toFixed(0)}px ${rnd(2,5).toFixed(0)}px at ${rnd(0,100).toFixed(0)}% ${rnd(2,98).toFixed(0)}%,rgba(34,10,2,.75),transparent 70%)`);
-  for (let k = 0; k < 6; k++) spots.push(`radial-gradient(ellipse ${rnd(5,14).toFixed(0)}px ${rnd(1.5,3.5).toFixed(1)}px at ${rnd(0,100).toFixed(0)}% ${rnd(2,98).toFixed(0)}%,rgba(255,205,140,.45),transparent 70%)`);
-  f.style.background = spots.join(',') + ',' + bands;
-  cone.appendChild(f);
-}
-
 /* ================= EMBERS ================= */
 const cv = $('#embers'), ctx = cv.getContext('2d');
 let W = 0, H = 0, DPR = Math.min(2, devicePixelRatio || 1), parts = [], heroVisible = true;
@@ -906,7 +864,7 @@ $('#mq2').innerHTML = mkRow(mqWords2, true);
 /* ================= SCROLL LOOP (velocity → spit + marquee) ================= */
 const nav = $('#nav'), skw = $('#skw');
 let lastY = scrollY, vel = 0, rate = 1;
-const anims = () => [...cone.getAnimations(), ...$('#mq1').getAnimations(), ...$('#mq2').getAnimations()];
+const anims = () => [...$('#mq1').getAnimations(), ...$('#mq2').getAnimations()];
 function loop(){
   const y = scrollY, dy = y - lastY; lastY = y;
   vel += (Math.abs(dy) - vel) * .12;
